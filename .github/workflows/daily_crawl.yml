@@ -1,0 +1,62 @@
+name: Competitor Pricing CI & Crawl
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  # Uncomment schedule below when migrating from Local PostgreSQL to Cloud PostgreSQL
+  # (Neon / Supabase) and configuring the DATABASE_URL repository secret:
+  # schedule:
+  #   # 01:00 UTC = 08:00 GMT+7 (Vietnam time)
+  #   - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      skip_db:
+        description: "Run scrape & clean without PostgreSQL UPSERT (dry run)"
+        required: false
+        default: true
+        type: boolean
+
+jobs:
+  ci-and-etl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install pinned dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run offline unit tests
+        run: pytest -v
+
+      - name: Run Competitor Pricing ETL pipeline
+        if: github.event_name != 'push'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ "${{ inputs.skip_db }}" = "true" ] || [ -z "$DATABASE_URL" ]; then
+            python run.py --stage all --skip-db
+          else
+            python run.py --stage all
+          fi
+
+      - name: Archive daily raw, processed snapshots, and outputs
+        if: github.event_name != 'push' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pricing-snapshots-${{ github.run_number }}
+          path: |
+            data/raw/
+            data/processed/
+            outputs/
+          retention-days: 14

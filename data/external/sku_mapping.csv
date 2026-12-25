@@ -1,0 +1,41 @@
+canonical_sku_id,brand,model_name,category,spec_variant,tiki_id,cellphones_id,fptshop_slug
+APPLE-IP18PM-512,Apple,iPhone 18 Pro Max,Smartphone,512GB,,141669,dien-thoai/iphone-18-pro-max
+APPLE-IP18P-256,Apple,iPhone 18 Pro,Smartphone,256GB,,141651,dien-thoai/iphone-18-pro
+APPLE-IPDUO-256,Apple,iPhone Duo,Smartphone,256GB,279753172,141655,dien-thoai/iphone-duo
+APPLE-IP17PM-256,Apple,iPhone 17 Pro Max,Smartphone,256GB,278628866,112588,dien-thoai/iphone-17-pro-max
+APPLE-IP17P-256,Apple,iPhone 17 Pro,Smartphone,256GB,,112586,dien-thoai/iphone-17-pro
+APPLE-IP17-256,Apple,iPhone 17,Smartphone,256GB,,112580,dien-thoai/iphone-17
+APPLE-IPAIR-256,Apple,iPhone Air,Smartphone,256GB,,112584,dien-thoai/iphone-air
+APPLE-IP16E-128,Apple,iPhone 16e,Smartphone,128GB,,100812,dien-thoai/iphone-16e
+SAMSUNG-S26U-12-256,Samsung,Galaxy S26 Ultra 5G,Smartphone,12GB/256GB,279185853,125121,dien-thoai/samsung-galaxy-s26-ultra
+SAMSUNG-S26P-12-256,Samsung,Galaxy S26 Plus 5G,Smartphone,12GB/256GB,279277056,,dien-thoai/samsung-galaxy-s26-plus
+SAMSUNG-S26-12-256,Samsung,Galaxy S26 5G,Smartphone,12GB/256GB,,125096,dien-thoai/samsung-galaxy-s26
+SAMSUNG-S26FE-8-128,Samsung,Galaxy S26 FE 5G,Smartphone,8GB/128GB,279668573,140081,dien-thoai/samsung-galaxy-s26-fe
+SAMSUNG-S25U-12-256,Samsung,Galaxy S25 Ultra 5G,Smartphone,12GB/256GB,,84109,dien-thoai/samsung-galaxy-s25-ultra
+SAMSUNG-S25FE-8-128,Samsung,Galaxy S25 FE 5G,Smartphone,8GB/128GB,,84111,dien-thoai/samsung-galaxy-s25-fe
+SAMSUNG-ZFOLD8-12-256,Samsung,Galaxy Z Fold8 5G,Smartphone,12GB/256GB,,137019,dien-thoai/samsung-galaxy-z-fold8
+SAMSUNG-A57-8-128,Samsung,Galaxy A57 5G,Smartphone,8GB/128GB,279257510,126024,dien-thoai/samsung-galaxy-a57
+SAMSUNG-A37-8-128,Samsung,Galaxy A37 5G,Smartphone,8GB/128GB,,126028,dien-thoai/samsung-galaxy-a37
+SAMSUNG-A27-6-128,Samsung,Galaxy A27 5G,Smartphone,6GB/128GB,279509688,,dien-thoai/samsung-galaxy-a27
+SAMSUNG-A18-6-128,Samsung,Galaxy A18,Smartphone,6GB/128GB,279811780,139489,dien-thoai/samsung-galaxy-a18
+SAMSUNG-A17-8-128,Samsung,Galaxy A17 5G,Smartphone,8GB/128GB,279705137,,dien-thoai/samsung-galaxy-a17-5g
+SAMSUNG-A07-4-128,Samsung,Galaxy A07 5G,Smartphone,4GB/128GB,279418598,,dien-thoai/samsung-galaxy-a07-5g
+XIAOMI-17T-12-512,Xiaomi,17T 5G,Smartphone,12GB/512GB,279418664,129978,dien-thoai/xiaomi-17t
+XIAOMI-17TP-12-512,Xiaomi,17T Pro 5G,Smartphone,12GB/512GB,,128180,dien-thoai/xiaomi-17t-pro
+XIAOMI-RN17PM-8-512,Xiaomi,Redmi Note 17 Pro Max 5G,Smartphone,8GB/512GB,,135321,dien-thoai/xiaomi-redmi-note-17-pro-max
+XIAOMI-RN17P-6-256,Xiaomi,Redmi Note 17 Pro 5G,Smartphone,6GB/256GB,279707826,,dien-thoai/xiaomi-redmi-note-17-pro-5g
+XIAOMI-RN17-6-128,Xiaomi,Redmi Note 17 5G,Smartphone,6GB/128GB,279708055,,dien-thoai/xiaomi-redmi-note-17-5g
+XIAOMI-RN15-6-128,Xiaomi,Redmi Note 15,Smartphone,6GB/128GB,279076946,119577,dien-thoai/xiaomi-redmi-note-15
+OPPO-FINDX10PM-16-512,OPPO,Find X10 Pro Max 5G,Smartphone,16GB/512GB,,140055,dien-thoai/oppo-find-x10-pro-max
+OPPO-FINDX10-12-256,OPPO,Find X10 5G,Smartphone,12GB/256GB,,124254,dien-thoai/oppo-find-x10
+OPPO-FINDX9S-12-256,OPPO,Find X9s 5G,Smartphone,12GB/256GB,279418489,,dien-thoai/oppo-find-x9s
+OPPO-RENO16F-8-256,OPPO,Reno16 F 5G,Smartphone,8GB/256GB,,132856,dien-thoai/oppo-reno16-f
+OPPO-RENO15-12-256,OPPO,Reno15 5G,Smartphone,12GB/256GB,279075851,,dien-thoai/oppo-reno15-5g
+APPLE-IPADA16-W128,Apple,iPad A16 WiFi,Tablet,WiFi 128GB,,101619,may-tinh-bang/ipad-a16-wifi
+APPLE-IPADAIRM4-W128,Apple,iPad Air 11 M4 WiFi,Tablet,WiFi 128GB,,125581,may-tinh-bang/ipad-air-11-inch-m4-2026-wifi
+APPLE-IPADMINI7-W128,Apple,iPad mini 7 WiFi,Tablet,WiFi 128GB,,45060,may-tinh-bang/ipad-mini-7-2024-wifi
+SAMSUNG-TABS10LITE-6-128,Samsung,Galaxy Tab S10 Lite WiFi,Tablet,6GB/128GB,279447192,110953,may-tinh-bang/samsung-galaxy-tab-s10-lite
+SAMSUNG-TABS10FE-8-128,Samsung,Galaxy Tab S10 FE WiFi,Tablet,8GB/128GB,,104324,may-tinh-bang/samsung-galaxy-tab-s10-fe
+SAMSUNG-TABA11-4-64,Samsung,Galaxy Tab A11 WiFi,Tablet,4GB/64GB,279174132,110950,may-tinh-bang/samsung-galaxy-tab-a11-wifi
+XIAOMI-RPAD2-4-64,Xiaomi,Redmi Pad 2 9.7 WiFi,Tablet,4GB/64GB,279504232,128170,may-tinh-bang/xiaomi-redmi-pad-2-9-7
+XIAOMI-RPAD2-4-256,Xiaomi,Redmi Pad 2 WiFi,Tablet,4GB/256GB,,133098,may-tinh-bang/xiaomi-redmi-pad-2-4gb

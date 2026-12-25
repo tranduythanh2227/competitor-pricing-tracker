@@ -1,0 +1,181 @@
+table vw_daily_price_metrics
+	lineageTag: 40000002-0000-4000-8000-000000000000
+
+	column canonical_sku_id
+		dataType: string
+		lineageTag: 40000002-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: canonical_sku_id
+
+	column brand
+		dataType: string
+		lineageTag: 40000002-0000-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: brand
+
+	column model_name
+		dataType: string
+		lineageTag: 40000002-0000-4000-8000-000000000003
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column category
+		dataType: string
+		lineageTag: 40000002-0000-4000-8000-000000000004
+		summarizeBy: none
+		sourceColumn: category
+
+	column spec_variant
+		dataType: string
+		lineageTag: 40000002-0000-4000-8000-000000000005
+		summarizeBy: none
+		sourceColumn: spec_variant
+
+	column retailer_id
+		dataType: string
+		lineageTag: 40000002-0000-4000-8000-000000000006
+		summarizeBy: none
+		sourceColumn: retailer_id
+
+	column crawl_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 40000002-0000-4000-8000-000000000007
+		summarizeBy: none
+		sourceColumn: crawl_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column original_price
+		dataType: double
+		formatString: #,0
+		lineageTag: 40000002-0000-4000-8000-000000000008
+		summarizeBy: average
+		sourceColumn: original_price
+
+	column sale_price
+		dataType: double
+		formatString: #,0
+		lineageTag: 40000002-0000-4000-8000-000000000009
+		summarizeBy: average
+		sourceColumn: sale_price
+
+	column discount_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 40000002-0000-4000-8000-000000000010
+		summarizeBy: average
+		sourceColumn: discount_pct
+
+	column is_in_stock
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 40000002-0000-4000-8000-000000000011
+		summarizeBy: none
+		sourceColumn: is_in_stock
+
+	column product_url
+		dataType: string
+		lineageTag: 40000002-0000-4000-8000-000000000012
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: product_url
+
+	column crawled_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 40000002-0000-4000-8000-000000000013
+		summarizeBy: none
+		sourceColumn: crawled_at
+
+	column market_avg_price
+		dataType: double
+		formatString: #,0
+		lineageTag: 40000002-0000-4000-8000-000000000014
+		summarizeBy: average
+		sourceColumn: market_avg_price
+
+	column market_min_price
+		dataType: double
+		formatString: #,0
+		lineageTag: 40000002-0000-4000-8000-000000000015
+		summarizeBy: min
+		sourceColumn: market_min_price
+
+	column retailers_observed
+		dataType: int64
+		formatString: #,0
+		lineageTag: 40000002-0000-4000-8000-000000000016
+		summarizeBy: none
+		sourceColumn: retailers_observed
+
+	column price_index
+		dataType: double
+		formatString: 0.00
+		lineageTag: 40000002-0000-4000-8000-000000000017
+		summarizeBy: average
+		sourceColumn: price_index
+
+	column prev_sale_price
+		dataType: double
+		formatString: #,0
+		lineageTag: 40000002-0000-4000-8000-000000000018
+		summarizeBy: average
+		sourceColumn: prev_sale_price
+
+	column price_change_vnd
+		dataType: double
+		formatString: +#,0;-#,0;0
+		lineageTag: 40000002-0000-4000-8000-000000000019
+		summarizeBy: average
+		sourceColumn: price_change_vnd
+
+	column price_change_pct
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 40000002-0000-4000-8000-000000000020
+		summarizeBy: average
+		sourceColumn: price_change_pct
+
+	column price_change_flag
+		dataType: string
+		lineageTag: 40000002-0000-4000-8000-000000000021
+		summarizeBy: none
+		sourceColumn: price_change_flag
+
+	partition vw_daily_price_metrics = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database(Server, Database),
+					Data = Source{[Schema="public", Item="vw_daily_price_metrics"]}[Data],
+					ChangedType = Table.TransformColumnTypes(Data, {
+						{"canonical_sku_id", type text},
+						{"brand", type text},
+						{"model_name", type text},
+						{"category", type text},
+						{"spec_variant", type text},
+						{"retailer_id", type text},
+						{"crawl_date", type date},
+						{"original_price", type number},
+						{"sale_price", type number},
+						{"discount_pct", type number},
+						{"is_in_stock", type logical},
+						{"product_url", type text},
+						{"crawled_at", type datetimezone},
+						{"market_avg_price", type number},
+						{"market_min_price", type number},
+						{"retailers_observed", Int64.Type},
+						{"price_index", type number},
+						{"prev_sale_price", type number},
+						{"price_change_vnd", type number},
+						{"price_change_pct", type number},
+						{"price_change_flag", type text}
+					})
+				in
+					ChangedType
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,222 @@
+table _Measures
+	lineageTag: 40000006-0000-4000-8000-000000000000
+
+	measure 'Avg Price Index' = AVERAGE(vw_daily_price_metrics[price_index])
+		formatString: 0.00
+		displayFolder: Core KPIs
+		lineageTag: 50000001-0000-4000-8000-000000000001
+
+	measure 'Avg Discount Depth (%)' = DIVIDE(AVERAGE(vw_daily_price_metrics[discount_pct]), 100)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Core KPIs
+		lineageTag: 50000002-0000-4000-8000-000000000002
+
+	measure 'Active OOS Rate (%)' =
+			VAR LatestDate = MAX(vw_daily_price_metrics[crawl_date])
+			VAR TotalObs =
+				CALCULATE(
+					COUNTROWS(vw_daily_price_metrics),
+					vw_daily_price_metrics[crawl_date] = LatestDate
+				)
+			VAR OosObs =
+				CALCULATE(
+					COUNTROWS(vw_daily_price_metrics),
+					vw_daily_price_metrics[crawl_date] = LatestDate,
+					vw_daily_price_metrics[is_in_stock] = FALSE()
+				)
+			RETURN
+				COALESCE(DIVIDE(OosObs, TotalObs, 0), 0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Core KPIs
+		lineageTag: 50000003-0000-4000-8000-000000000003
+
+	measure 'Total Tracked SKUs' = DISTINCTCOUNT(vw_daily_price_metrics[canonical_sku_id])
+		formatString: #,0
+		displayFolder: Core KPIs
+		lineageTag: 50000004-0000-4000-8000-000000000004
+
+	measure 'Avg Sale Price (VND)' = AVERAGE(vw_daily_price_metrics[sale_price])
+		formatString: #,0
+		displayFolder: Core KPIs
+		lineageTag: 50000005-0000-4000-8000-000000000005
+
+	measure 'Avg Original Price (VND)' = AVERAGE(vw_daily_price_metrics[original_price])
+		formatString: #,0
+		displayFolder: Core KPIs
+		lineageTag: 50000006-0000-4000-8000-000000000006
+
+	measure 'Price Change %' = DIVIDE(AVERAGE(vw_daily_price_metrics[price_change_pct]), 100)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Core KPIs
+		lineageTag: 50000007-0000-4000-8000-000000000007
+
+	measure 'Price Index vs Market' = [Avg Price Index] - 100
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Core KPIs
+		lineageTag: 50000008-0000-4000-8000-000000000008
+
+	measure 'Fake Discount Count' =
+			VAR SelectedRetailers = VALUES(vw_daily_price_metrics[retailer_id])
+			RETURN
+				COALESCE(
+					CALCULATE(
+						COUNTROWS(vw_fake_discount_alerts),
+						vw_fake_discount_alerts[is_fake_discount] = TRUE(),
+						TREATAS(SelectedRetailers, vw_fake_discount_alerts[retailer_id])
+					),
+					0
+				)
+		formatString: #,0
+		displayFolder: Alerts & Triage
+		lineageTag: 50000009-0000-4000-8000-000000000009
+
+	measure 'Sharp Drop Count' =
+			COALESCE(
+				CALCULATE(
+					COUNTROWS(vw_daily_price_metrics),
+					vw_daily_price_metrics[price_change_pct] <= -5
+				),
+				0
+			)
+		formatString: #,0
+		displayFolder: Alerts & Triage
+		lineageTag: 50000010-0000-4000-8000-000000000010
+
+	measure 'OOS SKU Count' =
+			VAR LatestDate = MAX(vw_daily_price_metrics[crawl_date])
+			RETURN
+				COALESCE(
+					CALCULATE(
+						COUNTROWS(vw_daily_price_metrics),
+						vw_daily_price_metrics[crawl_date] = LatestDate,
+						vw_daily_price_metrics[is_in_stock] = FALSE()
+					),
+					0
+				)
+		formatString: #,0
+		displayFolder: Alerts & Triage
+		lineageTag: 50000011-0000-4000-8000-000000000011
+
+	measure 'Max OOS Streak (Days)' =
+			VAR SelectedRetailers = VALUES(vw_daily_price_metrics[retailer_id])
+			RETURN
+				COALESCE(
+					CALCULATE(
+						MAX(vw_oos_summary[max_oos_streak_days]),
+						TREATAS(SelectedRetailers, vw_oos_summary[retailer_id])
+					),
+					0
+				)
+		formatString: #,0
+		displayFolder: Alerts & Triage
+		lineageTag: 50000012-0000-4000-8000-000000000012
+
+	measure 'Alert Severity Score' =
+			VAR SelectedRetailers = VALUES(vw_daily_price_metrics[retailer_id])
+			VAR IsFake =
+				CALCULATE(
+					COUNTROWS(vw_fake_discount_alerts),
+					vw_fake_discount_alerts[is_fake_discount] = TRUE(),
+					TREATAS(SelectedRetailers, vw_fake_discount_alerts[retailer_id])
+				) > 0
+			VAR IsSharpDrop =
+				CALCULATE(
+					COUNTROWS(vw_daily_price_metrics),
+					vw_daily_price_metrics[price_change_pct] <= -5
+				) > 0
+			VAR IsOos =
+				CALCULATE(
+					COUNTROWS(vw_daily_price_metrics),
+					vw_daily_price_metrics[is_in_stock] = FALSE()
+				) > 0
+			RETURN
+				IF(IsFake, 3, 0) + IF(IsSharpDrop, 2, 0) + IF(IsOos, 1, 0)
+		formatString: 0
+		displayFolder: Alerts & Triage
+		lineageTag: 50000013-0000-4000-8000-000000000013
+
+	measure 'Alert Status Label' =
+			VAR SelectedRetailers = VALUES(vw_daily_price_metrics[retailer_id])
+			VAR IsFake =
+				CALCULATE(
+					COUNTROWS(vw_fake_discount_alerts),
+					vw_fake_discount_alerts[is_fake_discount] = TRUE(),
+					TREATAS(SelectedRetailers, vw_fake_discount_alerts[retailer_id])
+				) > 0
+			VAR IsSharpDrop =
+				CALCULATE(
+					COUNTROWS(vw_daily_price_metrics),
+					vw_daily_price_metrics[price_change_pct] <= -5
+				) > 0
+			VAR IsOos =
+				CALCULATE(
+					COUNTROWS(vw_daily_price_metrics),
+					vw_daily_price_metrics[is_in_stock] = FALSE()
+				) > 0
+			RETURN
+				SWITCH(
+					TRUE(),
+					IsFake, "HIGH: Fake Discount",
+					IsSharpDrop, "MEDIUM: Sharp Drop (<= -5%)",
+					IsOos, "OPP: Competitor OOS",
+					"Normal"
+				)
+		displayFolder: Alerts & Triage
+		lineageTag: 50000014-0000-4000-8000-000000000014
+
+	measure 'Alert Bg Color' =
+			VAR Score = [Alert Severity Score]
+			RETURN
+				SWITCH(
+					TRUE(),
+					Score >= 3, "#FDE7E9",
+					Score >= 2, "#FFF4CE",
+					Score >= 1, "#DFF6DD",
+					"#FFFFFF"
+				)
+		displayFolder: Conditional Formatting
+		lineageTag: 50000015-0000-4000-8000-000000000015
+
+	measure 'Alert Font Color' =
+			VAR Score = [Alert Severity Score]
+			RETURN
+				SWITCH(
+					TRUE(),
+					Score >= 3, "#A4262C",
+					Score >= 2, "#8A5300",
+					Score >= 1, "#107C10",
+					"#323130"
+				)
+		displayFolder: Conditional Formatting
+		lineageTag: 50000016-0000-4000-8000-000000000016
+
+	measure 'Price Index Font Color' =
+			VAR Idx = [Avg Price Index]
+			RETURN
+				SWITCH(
+					TRUE(),
+					ISBLANK(Idx), "#605E5C",
+					Idx < 98, "#107C10",
+					Idx > 102, "#A4262C",
+					"#323130"
+				)
+		displayFolder: Conditional Formatting
+		lineageTag: 50000017-0000-4000-8000-000000000017
+
+	column _
+		dataType: string
+		isHidden
+		lineageTag: 40000006-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: _
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [_ = text], {})
+				in
+					Source
+
+	annotation PBI_ResultType = Table
+

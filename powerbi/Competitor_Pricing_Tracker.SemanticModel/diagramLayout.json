@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1133.3760770620468,
+            "y": 0
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "40000006-0000-4000-8000-000000000000",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 755.58687254380516,
+            "y": 0
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "40000005-0000-4000-8000-000000000000",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 210.71426516572726,
+            "y": 414.7662642754604
+          },
+          "nodeIndex": "dim_products",
+          "nodeLineageTag": "40000001-0000-4000-8000-000000000000",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 752.60442848193759,
+            "y": 379.5567246139417
+          },
+          "nodeIndex": "vw_daily_price_metrics",
+          "nodeLineageTag": "40000002-0000-4000-8000-000000000000",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 419.35160163033277,
+            "y": 1.580101148552103
+          },
+          "nodeIndex": "vw_fake_discount_alerts",
+          "nodeLineageTag": "40000003-0000-4000-8000-000000000000",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 1.580101148552103
+          },
+          "nodeIndex": "vw_oos_summary",
+          "nodeLineageTag": "40000004-0000-4000-8000-000000000000",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 63.287087723234038,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

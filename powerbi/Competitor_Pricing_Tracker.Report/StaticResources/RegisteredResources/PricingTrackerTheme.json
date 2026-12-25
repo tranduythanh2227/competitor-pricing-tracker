@@ -1,0 +1,57 @@
+{
+  "name": "PricingTrackerTheme",
+  "dataColors": [
+    "#0F4C81",
+    "#E67E22",
+    "#16A085",
+    "#6C5CE7",
+    "#C0392B",
+    "#2C3E50",
+    "#2980B9",
+    "#8E44AD"
+  ],
+  "good": "#107C10",
+  "neutral": "#8A5300",
+  "bad": "#A4262C",
+  "background": "#FFFFFF",
+  "foreground": "#1B2A4A",
+  "tableAccent": "#0F4C81",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1B2A4A"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Bold",
+      "fontSize": 26,
+      "color": "#0F4C81"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 10,
+      "color": "#1B2A4A"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#323130"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F5F6F8"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

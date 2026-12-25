@@ -1,0 +1,81 @@
+table dim_date
+	lineageTag: 40000005-0000-4000-8000-000000000000
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 40000005-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 40000005-0000-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: [Year]
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 40000005-0000-4000-8000-000000000003
+		summarizeBy: none
+		sourceColumn: [Month Number]
+
+	column Month
+		dataType: string
+		lineageTag: 40000005-0000-4000-8000-000000000004
+		summarizeBy: none
+		sourceColumn: [Month]
+		sortByColumn: YearMonthSort
+
+	column 'Day of Week'
+		dataType: string
+		lineageTag: 40000005-0000-4000-8000-000000000005
+		summarizeBy: none
+		sourceColumn: [Day of Week]
+		sortByColumn: 'Weekday Number'
+
+	column 'Weekday Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 40000005-0000-4000-8000-000000000006
+		summarizeBy: none
+		sourceColumn: [Weekday Number]
+
+	column 'Is Double Day'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 40000005-0000-4000-8000-000000000007
+		summarizeBy: none
+		sourceColumn: [Is Double Day]
+
+	column YearMonthSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 40000005-0000-4000-8000-000000000008
+		summarizeBy: none
+		sourceColumn: [YearMonthSort]
+
+	partition dim_date = calculated
+		mode: import
+		source =
+				VAR MinDate = COALESCE(MIN(vw_daily_price_metrics[crawl_date]), DATE(2026, 12, 1))
+				VAR MaxDate = COALESCE(MAX(vw_daily_price_metrics[crawl_date]), TODAY())
+				RETURN
+					ADDCOLUMNS(
+						CALENDAR(MinDate, MaxDate),
+						"Year", YEAR([Date]),
+						"Month Number", MONTH([Date]),
+						"YearMonthSort", YEAR([Date]) * 100 + MONTH([Date]),
+						"Month", FORMAT([Date], "MMM YYYY"),
+						"Day of Week", FORMAT([Date], "ddd"),
+						"Weekday Number", WEEKDAY([Date], 2),
+						"Is Double Day", IF(DAY([Date]) = MONTH([Date]), TRUE(), FALSE())
+					)
+

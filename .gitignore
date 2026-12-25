@@ -1,0 +1,32 @@
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment secrets
+.env
+
+# OS & IDE artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Raw, processed data, and generated outputs (track data/external/sku_mapping.csv)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+outputs/
+
+# Power BI Project local cache & machine-specific settings
+**/.pbi/
+*.abf
+*.pbix
+
+# Local AI workspace config & internal handoff docs (keep GitHub portfolio clean)
+.agents/
+skills-lock.json
+GEMINI.md
+docs/

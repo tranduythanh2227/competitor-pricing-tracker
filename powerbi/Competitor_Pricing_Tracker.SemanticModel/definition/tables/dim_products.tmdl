@@ -1,0 +1,62 @@
+table dim_products
+	lineageTag: 40000001-0000-4000-8000-000000000000
+
+	column canonical_sku_id
+		dataType: string
+		isKey
+		lineageTag: 40000001-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: canonical_sku_id
+
+	column brand
+		dataType: string
+		lineageTag: 40000001-0000-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: brand
+
+	column model_name
+		dataType: string
+		lineageTag: 40000001-0000-4000-8000-000000000003
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column category
+		dataType: string
+		lineageTag: 40000001-0000-4000-8000-000000000004
+		summarizeBy: none
+		sourceColumn: category
+
+	column spec_variant
+		dataType: string
+		lineageTag: 40000001-0000-4000-8000-000000000005
+		summarizeBy: none
+		sourceColumn: spec_variant
+
+	column updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 40000001-0000-4000-8000-000000000006
+		summarizeBy: none
+		sourceColumn: updated_at
+
+	partition dim_products = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database(Server, Database),
+					Data = Source{[Schema="public", Item="dim_products"]}[Data],
+					ChangedType = Table.TransformColumnTypes(Data, {
+						{"canonical_sku_id", type text},
+						{"brand", type text},
+						{"model_name", type text},
+						{"category", type text},
+						{"spec_variant", type text},
+						{"updated_at", type datetimezone}
+					})
+				in
+					ChangedType
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

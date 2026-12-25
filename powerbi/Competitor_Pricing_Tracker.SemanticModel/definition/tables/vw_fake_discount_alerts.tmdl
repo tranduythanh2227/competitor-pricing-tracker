@@ -1,0 +1,142 @@
+table vw_fake_discount_alerts
+	lineageTag: 40000003-0000-4000-8000-000000000000
+
+	column canonical_sku_id
+		dataType: string
+		lineageTag: 40000003-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: canonical_sku_id
+
+	column brand
+		dataType: string
+		lineageTag: 40000003-0000-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: brand
+
+	column model_name
+		dataType: string
+		lineageTag: 40000003-0000-4000-8000-000000000003
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column category
+		dataType: string
+		lineageTag: 40000003-0000-4000-8000-000000000004
+		summarizeBy: none
+		sourceColumn: category
+
+	column spec_variant
+		dataType: string
+		lineageTag: 40000003-0000-4000-8000-000000000005
+		summarizeBy: none
+		sourceColumn: spec_variant
+
+	column retailer_id
+		dataType: string
+		lineageTag: 40000003-0000-4000-8000-000000000006
+		summarizeBy: none
+		sourceColumn: retailer_id
+
+	column crawl_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 40000003-0000-4000-8000-000000000007
+		summarizeBy: none
+		sourceColumn: crawl_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column original_price
+		dataType: double
+		formatString: #,0
+		lineageTag: 40000003-0000-4000-8000-000000000008
+		summarizeBy: average
+		sourceColumn: original_price
+
+	column sale_price
+		dataType: double
+		formatString: #,0
+		lineageTag: 40000003-0000-4000-8000-000000000009
+		summarizeBy: average
+		sourceColumn: sale_price
+
+	column discount_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 40000003-0000-4000-8000-000000000010
+		summarizeBy: average
+		sourceColumn: discount_pct
+
+	column is_in_stock
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 40000003-0000-4000-8000-000000000011
+		summarizeBy: none
+		sourceColumn: is_in_stock
+
+	column prev_7d_min_original_price
+		dataType: double
+		formatString: #,0
+		lineageTag: 40000003-0000-4000-8000-000000000012
+		summarizeBy: average
+		sourceColumn: prev_7d_min_original_price
+
+	column prev_14d_avg_sale_price
+		dataType: double
+		formatString: #,0
+		lineageTag: 40000003-0000-4000-8000-000000000013
+		summarizeBy: average
+		sourceColumn: prev_14d_avg_sale_price
+
+	column original_price_jump_pct
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 40000003-0000-4000-8000-000000000014
+		summarizeBy: average
+		sourceColumn: original_price_jump_pct
+
+	column sale_vs_14d_avg_pct
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 40000003-0000-4000-8000-000000000015
+		summarizeBy: average
+		sourceColumn: sale_vs_14d_avg_pct
+
+	column is_fake_discount
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 40000003-0000-4000-8000-000000000016
+		summarizeBy: none
+		sourceColumn: is_fake_discount
+
+	partition vw_fake_discount_alerts = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database(Server, Database),
+					Data = Source{[Schema="public", Item="vw_fake_discount_alerts"]}[Data],
+					ChangedType = Table.TransformColumnTypes(Data, {
+						{"canonical_sku_id", type text},
+						{"brand", type text},
+						{"model_name", type text},
+						{"category", type text},
+						{"spec_variant", type text},
+						{"retailer_id", type text},
+						{"crawl_date", type date},
+						{"original_price", type number},
+						{"sale_price", type number},
+						{"discount_pct", type number},
+						{"is_in_stock", type logical},
+						{"prev_7d_min_original_price", type number},
+						{"prev_14d_avg_sale_price", type number},
+						{"original_price_jump_pct", type number},
+						{"sale_vs_14d_avg_pct", type number},
+						{"is_fake_discount", type logical}
+					})
+				in
+					ChangedType
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

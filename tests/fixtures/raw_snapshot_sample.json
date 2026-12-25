@@ -1,0 +1,68 @@
+{
+  "retailer_id": "multi",
+  "crawl_date": "2026-12-20",
+  "captured_at": "2026-12-20T01:00:00+00:00",
+  "record_count": 6,
+  "records": [
+    {
+      "canonical_sku_id": "SAMSUNG-S26U-12-256",
+      "retailer_id": "tiki",
+      "crawl_date": "2026-12-20",
+      "original_price": 20000000,
+      "sale_price": 17000000,
+      "is_in_stock": true,
+      "product_url": "https://example.com/tiki/s26u",
+      "crawled_at": "2026-12-20T01:00:00+00:00"
+    },
+    {
+      "canonical_sku_id": "SAMSUNG-S26U-12-256",
+      "retailer_id": "fptshop",
+      "crawl_date": "2026-12-20",
+      "original_price": 25000000,
+      "sale_price": 23000000,
+      "is_in_stock": true,
+      "product_url": "https://example.com/fptshop/s26u",
+      "crawled_at": "2026-12-20T01:01:00+00:00"
+    },
+    {
+      "canonical_sku_id": "SAMSUNG-S26U-12-256",
+      "retailer_id": "cellphones",
+      "crawl_date": "2026-12-20",
+      "original_price": 20000000,
+      "sale_price": 15000000,
+      "is_in_stock": false,
+      "product_url": "https://example.com/cellphones/s26u",
+      "crawled_at": "2026-12-20T01:02:00+00:00"
+    },
+    {
+      "canonical_sku_id": "XIAOMI-RN15-6-128",
+      "retailer_id": "tiki",
+      "crawl_date": "2026-12-20",
+      "original_price": 10000000,
+      "sale_price": 9000000,
+      "is_in_stock": true,
+      "product_url": "https://example.com/tiki/rn15",
+      "crawled_at": "2026-12-20T01:03:00+00:00"
+    },
+    {
+      "canonical_sku_id": "XIAOMI-RN15-6-128",
+      "retailer_id": "fptshop",
+      "crawl_date": "2026-12-20",
+      "original_price": 10000000,
+      "sale_price": 9500000,
+      "is_in_stock": true,
+      "product_url": "https://example.com/fptshop/rn15",
+      "crawled_at": "2026-12-20T01:04:00+00:00"
+    },
+    {
+      "canonical_sku_id": "OPPO-A5-6-128",
+      "retailer_id": "tiki",
+      "crawl_date": "2026-12-20",
+      "original_price": 6000000,
+      "sale_price": 5400000,
+      "is_in_stock": true,
+      "product_url": "https://example.com/tiki/oppo-a5",
+      "crawled_at": "2026-12-20T01:05:00+00:00"
+    }
+  ]
+}

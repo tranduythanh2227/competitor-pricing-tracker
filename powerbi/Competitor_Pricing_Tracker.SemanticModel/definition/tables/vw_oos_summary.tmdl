@@ -1,0 +1,110 @@
+table vw_oos_summary
+	lineageTag: 40000004-0000-4000-8000-000000000000
+
+	column canonical_sku_id
+		dataType: string
+		lineageTag: 40000004-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: canonical_sku_id
+
+	column brand
+		dataType: string
+		lineageTag: 40000004-0000-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: brand
+
+	column model_name
+		dataType: string
+		lineageTag: 40000004-0000-4000-8000-000000000003
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column category
+		dataType: string
+		lineageTag: 40000004-0000-4000-8000-000000000004
+		summarizeBy: none
+		sourceColumn: category
+
+	column spec_variant
+		dataType: string
+		lineageTag: 40000004-0000-4000-8000-000000000005
+		summarizeBy: none
+		sourceColumn: spec_variant
+
+	column retailer_id
+		dataType: string
+		lineageTag: 40000004-0000-4000-8000-000000000006
+		summarizeBy: none
+		sourceColumn: retailer_id
+
+	column observed_days
+		dataType: int64
+		formatString: #,0
+		lineageTag: 40000004-0000-4000-8000-000000000007
+		summarizeBy: sum
+		sourceColumn: observed_days
+
+	column oos_days
+		dataType: int64
+		formatString: #,0
+		lineageTag: 40000004-0000-4000-8000-000000000008
+		summarizeBy: sum
+		sourceColumn: oos_days
+
+	column in_stock_days
+		dataType: int64
+		formatString: #,0
+		lineageTag: 40000004-0000-4000-8000-000000000009
+		summarizeBy: sum
+		sourceColumn: in_stock_days
+
+	column oos_rate_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 40000004-0000-4000-8000-000000000010
+		summarizeBy: average
+		sourceColumn: oos_rate_pct
+
+	column max_oos_streak_days
+		dataType: int64
+		formatString: #,0
+		lineageTag: 40000004-0000-4000-8000-000000000011
+		summarizeBy: max
+		sourceColumn: max_oos_streak_days
+
+	column last_crawl_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 40000004-0000-4000-8000-000000000012
+		summarizeBy: none
+		sourceColumn: last_crawl_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition vw_oos_summary = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database(Server, Database),
+					Data = Source{[Schema="public", Item="vw_oos_summary"]}[Data],
+					ChangedType = Table.TransformColumnTypes(Data, {
+						{"canonical_sku_id", type text},
+						{"brand", type text},
+						{"model_name", type text},
+						{"category", type text},
+						{"spec_variant", type text},
+						{"retailer_id", type text},
+						{"observed_days", Int64.Type},
+						{"oos_days", Int64.Type},
+						{"in_stock_days", Int64.Type},
+						{"oos_rate_pct", type number},
+						{"max_oos_streak_days", Int64.Type},
+						{"last_crawl_date", type date}
+					})
+				in
+					ChangedType
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

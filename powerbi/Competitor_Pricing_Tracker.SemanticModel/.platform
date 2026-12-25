@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Competitor_Pricing_Tracker"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "05c33bbf-fd2d-4a49-8a41-981317ffb767"
+  }
+}

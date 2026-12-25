@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Server","Database","dim_products","vw_daily_price_metrics","vw_fake_discount_alerts","vw_oos_summary","_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_products
+ref table vw_daily_price_metrics
+ref table vw_fake_discount_alerts
+ref table vw_oos_summary
+ref table dim_date
+ref table _Measures
+
+ref cultureInfo en-US
+

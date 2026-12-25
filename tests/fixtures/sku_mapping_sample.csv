@@ -1,0 +1,4 @@
+canonical_sku_id,brand,model_name,category,spec_variant,tiki_id,cellphones_id,fptshop_slug
+SAMSUNG-S26U-12-256,Samsung,Galaxy S26 Ultra 5G,Smartphone,12GB/256GB,279185853,125121,dien-thoai/samsung-galaxy-s26-ultra
+XIAOMI-RN15-6-128,Xiaomi,Redmi Note 15,Smartphone,6GB/128GB,279000001,125001,dien-thoai/xiaomi-redmi-note-15
+OPPO-A5-6-128,OPPO,A5,Smartphone,6GB/128GB,279000002,125002,dien-thoai/oppo-a5

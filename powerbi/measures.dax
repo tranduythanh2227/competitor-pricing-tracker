@@ -1,0 +1,237 @@
+-- ============================================================================
+-- Competitor Pricing & Promotion Tracker — DAX Measures & Calculated Table
+-- Semantic Model: Competitor_Pricing_Tracker.SemanticModel (_Measures, dim_date)
+-- Source Views  : dim_products, vw_daily_price_metrics,
+--                 vw_fake_discount_alerts, vw_oos_summary
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- 0. CALCULATED DIMENSION TABLE: dim_date
+-- ----------------------------------------------------------------------------
+dim_date =
+VAR MinDate = COALESCE(MIN(vw_daily_price_metrics[crawl_date]), DATE(2026, 12, 1))
+VAR MaxDate = COALESCE(MAX(vw_daily_price_metrics[crawl_date]), TODAY())
+RETURN
+    ADDCOLUMNS(
+        CALENDAR(MinDate, MaxDate),
+        "Year", YEAR([Date]),
+        "Month Number", MONTH([Date]),
+        "YearMonthSort", YEAR([Date]) * 100 + MONTH([Date]),
+        "Month", FORMAT([Date], "MMM YYYY"),
+        "Day of Week", FORMAT([Date], "ddd"),
+        "Weekday Number", WEEKDAY([Date], 2),
+        "Is Double Day", IF(DAY([Date]) = MONTH([Date]), TRUE(), FALSE())
+    )
+
+
+-- ----------------------------------------------------------------------------
+-- 1. CORE KPIs (_Measures -> Display Folder: Core KPIs)
+-- ----------------------------------------------------------------------------
+
+-- Market average = 100.00; < 100 cheaper than market, > 100 pricier than market
+Avg Price Index =
+AVERAGE(vw_daily_price_metrics[price_index])
+-- Format: 0.00
+
+
+-- Stored as 0..100 in PostgreSQL; divide by 100 for native Power BI percentage format
+Avg Discount Depth (%) =
+DIVIDE(AVERAGE(vw_daily_price_metrics[discount_pct]), 100)
+-- Format: 0.00%;-0.00%;0.00%
+
+
+-- Active OOS rate evaluated on the latest crawl_date within the current filter context
+Active OOS Rate (%) =
+VAR LatestDate = MAX(vw_daily_price_metrics[crawl_date])
+VAR TotalObs =
+    CALCULATE(
+        COUNTROWS(vw_daily_price_metrics),
+        vw_daily_price_metrics[crawl_date] = LatestDate
+    )
+VAR OosObs =
+    CALCULATE(
+        COUNTROWS(vw_daily_price_metrics),
+        vw_daily_price_metrics[crawl_date] = LatestDate,
+        vw_daily_price_metrics[is_in_stock] = FALSE()
+    )
+RETURN
+    COALESCE(DIVIDE(OosObs, TotalObs, 0), 0)
+-- Format: 0.00%;-0.00%;0.00%
+
+
+Total Tracked SKUs =
+DISTINCTCOUNT(vw_daily_price_metrics[canonical_sku_id])
+-- Format: #,0
+
+
+Avg Sale Price (VND) =
+AVERAGE(vw_daily_price_metrics[sale_price])
+-- Format: #,0
+
+
+Avg Original Price (VND) =
+AVERAGE(vw_daily_price_metrics[original_price])
+-- Format: #,0
+
+
+-- Daily sale price change (%) from SQL LAG(); divide by 100 for percentage format
+Price Change % =
+DIVIDE(AVERAGE(vw_daily_price_metrics[price_change_pct]), 100)
+-- Format: +0.00%;-0.00%;0.00%
+
+
+Price Index vs Market =
+[Avg Price Index] - 100
+-- Format: +0.00;-0.00;0.00
+
+
+-- ----------------------------------------------------------------------------
+-- 2. ALERTS & TRIAGE (_Measures -> Display Folder: Alerts & Triage)
+--    Uses TREATAS on retailer_id to keep exact (Date x SKU x Retailer) grain
+--    across fact/summary views without bi-directional relationships.
+-- ----------------------------------------------------------------------------
+
+Fake Discount Count =
+VAR SelectedRetailers = VALUES(vw_daily_price_metrics[retailer_id])
+RETURN
+    COALESCE(
+        CALCULATE(
+            COUNTROWS(vw_fake_discount_alerts),
+            vw_fake_discount_alerts[is_fake_discount] = TRUE(),
+            TREATAS(SelectedRetailers, vw_fake_discount_alerts[retailer_id])
+        ),
+        0
+    )
+-- Format: #,0
+
+
+Sharp Drop Count =
+COALESCE(
+    CALCULATE(
+        COUNTROWS(vw_daily_price_metrics),
+        vw_daily_price_metrics[price_change_pct] <= -5
+    ),
+    0
+)
+-- Format: #,0
+
+
+OOS SKU Count =
+VAR LatestDate = MAX(vw_daily_price_metrics[crawl_date])
+RETURN
+    COALESCE(
+        CALCULATE(
+            COUNTROWS(vw_daily_price_metrics),
+            vw_daily_price_metrics[crawl_date] = LatestDate,
+            vw_daily_price_metrics[is_in_stock] = FALSE()
+        ),
+        0
+    )
+-- Format: #,0
+
+
+Max OOS Streak (Days) =
+VAR SelectedRetailers = VALUES(vw_daily_price_metrics[retailer_id])
+RETURN
+    COALESCE(
+        CALCULATE(
+            MAX(vw_oos_summary[max_oos_streak_days]),
+            TREATAS(SelectedRetailers, vw_oos_summary[retailer_id])
+        ),
+        0
+    )
+-- Format: #,0
+
+
+-- Composite triage score: Fake Discount (+3) + Sharp Drop <= -5% (+2) + OOS (+1)
+Alert Severity Score =
+VAR SelectedRetailers = VALUES(vw_daily_price_metrics[retailer_id])
+VAR IsFake =
+    CALCULATE(
+        COUNTROWS(vw_fake_discount_alerts),
+        vw_fake_discount_alerts[is_fake_discount] = TRUE(),
+        TREATAS(SelectedRetailers, vw_fake_discount_alerts[retailer_id])
+    ) > 0
+VAR IsSharpDrop =
+    CALCULATE(
+        COUNTROWS(vw_daily_price_metrics),
+        vw_daily_price_metrics[price_change_pct] <= -5
+    ) > 0
+VAR IsOos =
+    CALCULATE(
+        COUNTROWS(vw_daily_price_metrics),
+        vw_daily_price_metrics[is_in_stock] = FALSE()
+    ) > 0
+RETURN
+    IF(IsFake, 3, 0) + IF(IsSharpDrop, 2, 0) + IF(IsOos, 1, 0)
+-- Format: 0
+
+
+-- Accessible text status paired with conditional color formatting
+Alert Status Label =
+VAR SelectedRetailers = VALUES(vw_daily_price_metrics[retailer_id])
+VAR IsFake =
+    CALCULATE(
+        COUNTROWS(vw_fake_discount_alerts),
+        vw_fake_discount_alerts[is_fake_discount] = TRUE(),
+        TREATAS(SelectedRetailers, vw_fake_discount_alerts[retailer_id])
+    ) > 0
+VAR IsSharpDrop =
+    CALCULATE(
+        COUNTROWS(vw_daily_price_metrics),
+        vw_daily_price_metrics[price_change_pct] <= -5
+    ) > 0
+VAR IsOos =
+    CALCULATE(
+        COUNTROWS(vw_daily_price_metrics),
+        vw_daily_price_metrics[is_in_stock] = FALSE()
+    ) > 0
+RETURN
+    SWITCH(
+        TRUE(),
+        IsFake, "HIGH: Fake Discount",
+        IsSharpDrop, "MEDIUM: Sharp Drop (<= -5%)",
+        IsOos, "OPP: Competitor OOS",
+        "Normal"
+    )
+
+
+-- ----------------------------------------------------------------------------
+-- 3. CONDITIONAL FORMATTING (_Measures -> Display Folder: Conditional Formatting)
+--    WCAG AA >= 4.5:1 contrast pairs for tableEx conditional formatting
+-- ----------------------------------------------------------------------------
+
+Alert Bg Color =
+VAR Score = [Alert Severity Score]
+RETURN
+    SWITCH(
+        TRUE(),
+        Score >= 3, "#FDE7E9",
+        Score >= 2, "#FFF4CE",
+        Score >= 1, "#DFF6DD",
+        "#FFFFFF"
+    )
+
+
+Alert Font Color =
+VAR Score = [Alert Severity Score]
+RETURN
+    SWITCH(
+        TRUE(),
+        Score >= 3, "#A4262C",
+        Score >= 2, "#8A5300",
+        Score >= 1, "#107C10",
+        "#323130"
+    )
+
+
+Price Index Font Color =
+VAR Idx = [Avg Price Index]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK(Idx), "#605E5C",
+        Idx < 98, "#107C10",
+        Idx > 102, "#A4262C",
+        "#323130"
+    )

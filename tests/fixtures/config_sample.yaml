@@ -1,0 +1,62 @@
+paths:
+  raw_dir: "raw"
+  processed_dir: "processed"
+  sku_mapping_file: "sku_mapping.csv"
+  schema_sql: "schema.sql"
+  analytics_views_sql: "analytics_views.sql"
+  outputs_dir: "outputs"
+  charts_dir: "outputs/charts"
+  summary_json: "outputs/summary.json"
+  pipeline_log: "outputs/pipeline.log"
+
+http:
+  timeout_sec: 10
+  max_retries: 1
+  backoff_factor: 0.1
+  user_agent: "pricing-tracker-test/1.0"
+
+retailers:
+  tiki:
+    enabled: true
+    base_url: "https://example.invalid/tiki"
+    rate_limit_sec: 0.0
+    mapping_column: "tiki_id"
+  cellphones:
+    enabled: true
+    base_url: "https://example.invalid/cellphones"
+    province_id: 30
+    in_stock_id: 46
+    rate_limit_sec: 0.0
+    mapping_column: "cellphones_id"
+  fptshop:
+    enabled: true
+    base_url: "https://example.invalid/fptshop"
+    order_channel: "1"
+    categories:
+      - "dien-thoai"
+    page_size: 24
+    max_pages_per_category: 1
+    in_stock_code: 11
+    rate_limit_sec: 0.0
+    mapping_column: "fptshop_slug"
+
+data_quality:
+  min_valid_price_vnd: 100000
+  min_coverage_pct: 80.0
+  required_columns:
+    - "canonical_sku_id"
+    - "retailer_id"
+    - "crawl_date"
+    - "original_price"
+    - "sale_price"
+    - "is_in_stock"
+    - "product_url"
+    - "crawled_at"
+
+analytics:
+  price_tiers:
+    budget_max_vnd: 7000000
+    midrange_max_vnd: 15000000
+
+logging:
+  level: "INFO"
