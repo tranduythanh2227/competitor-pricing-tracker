@@ -143,6 +143,33 @@ table vw_daily_price_metrics
 		summarizeBy: none
 		sourceColumn: price_change_flag
 
+	column is_lowest_price
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ca639b1d-9179-44a3-aeea-8461adcc6b28
+		summarizeBy: none
+		sourceColumn: is_lowest_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column gap_to_min_pct
+		dataType: double
+		lineageTag: 28e88250-694e-47fc-b2bd-c9e9cc411821
+		summarizeBy: sum
+		sourceColumn: gap_to_min_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price_tier
+		dataType: string
+		lineageTag: 5934d916-cc68-402f-8233-e907e5405f64
+		summarizeBy: none
+		sourceColumn: price_tier
+
+		annotation SummarizationSetBy = Automatic
+
 	partition vw_daily_price_metrics = m
 		mode: import
 		source =
