@@ -92,7 +92,10 @@ Source: `outputs/summary.json` generated offline via `python run.py --stage all 
 ## 6. Power BI Dashboard (2-Page Pricing Monitor)
 
 ![Power BI Star Schema Data Model](powerbi/screenshots/data_model_star_schema.png)
-<!-- Add page1_market_position.png and page2_price_alerts.png after Power BI Refresh -->
+
+![Page 1: Market Price Position & Index](powerbi/screenshots/page1_market_position.png)
+
+![Page 2: Price History & Promotion Alerts](powerbi/screenshots/page2_price_alerts.png)
 
 Built in Git-friendly PBIP format (TMDL + PBIR) importing `dim_products`, all 3 analytical views, a dynamic `dim_date` calendar, and 17 DAX measures ([powerbi/measures.dax](powerbi/measures.dax); setup details in [powerbi/powerbi_build_guide.md](powerbi/powerbi_build_guide.md)).
 
