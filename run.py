@@ -87,6 +87,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def _safe_write(stream: object, text: str) -> None:
+    """Write to stdout/stderr only when available (pythonw.exe sets them to None)."""
+    if stream is not None:
+        stream.write(text)  # type: ignore[union-attr]
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the requested pipeline stage and return a process exit code.
 
@@ -94,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
         argv: Optional list of command-line arguments.
 
     Returns:
-        0 on success, 1 on any handled PricingTrackerError.
+        0 on success, 1 on any handled or unexpected error.
     """
     args = parse_args(argv)
     logger = logging.getLogger("run")
@@ -133,12 +139,16 @@ def main(argv: list[str] | None = None) -> int:
             stage=args.stage, from_raw=args.from_raw, skip_db=args.skip_db
         )
         for completed_stage in result.get("stages", []):
-            sys.stdout.write(f"[done] {completed_stage}\n")
+            _safe_write(sys.stdout, f"[done] {completed_stage}\n")
         logger.info("Completed stage=%s successfully.", args.stage)
         return 0
     except PricingTrackerError as exc:
         logger.error("Pipeline error: %s", exc)
-        sys.stderr.write(f"[error] {exc}\n")
+        _safe_write(sys.stderr, f"[error] {exc}\n")
+        return 1
+    except Exception as exc:
+        logger.exception("Unhandled pipeline error: %s", exc)
+        _safe_write(sys.stderr, f"[error] {exc}\n")
         return 1
 
 
